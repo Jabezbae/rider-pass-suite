@@ -125,14 +125,12 @@ h1.hero-title .accent{background:linear-gradient(90deg,#7FB2FF 0%,#5EEAD4 100%);
   border-bottom:1px solid #E2E8F0;
 }
 .thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;}
-.thumb .tno{
-  position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:10px;
-  display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;
-  background:rgba(10,18,38,0.86);backdrop-filter:blur(6px);
-  box-shadow:0 4px 12px rgba(2,8,23,0.35);
+.chip.num{
+  display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 7px;
+  font-variant-numeric:tabular-nums;letter-spacing:0.02em;
 }
-.thumb .tno.a{background:rgba(11,95,255,0.92);}
-.thumb .tno.b{background:rgba(217,119,6,0.94);}
+.chip.num.a{background:#0B5FFF;color:#fff;}
+.chip.num.b{background:#D97706;color:#fff;}
 .card-body{display:flex;flex-direction:column;gap:8px;padding:15px 16px 16px;flex:1;}
 .chips{display:flex;flex-wrap:wrap;gap:6px;}
 .chip{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;letter-spacing:-0.01em;white-space:nowrap;}
@@ -209,10 +207,10 @@ footer.foot b{color:#B7C6DE;font-weight:700;}
     <a class="card" href="rider-pass-rider/" aria-label="라이더 패스 · 라이더용 체험하기">
       <div class="thumb">
         <img src="thumbs/01-rider-pass-rider.png" width="430" height="760" alt="라이더 패스 · 라이더용 실제 화면 썸네일" loading="lazy">
-        <span class="tno a">01</span>
       </div>
       <div class="card-body">
         <div class="chips">
+          <span class="chip num a">01</span>
           <span class="chip track-a">트랙 A · 자격·조직</span>
           <span class="chip role">라이더용</span>
         </div>
@@ -225,10 +223,10 @@ footer.foot b{color:#B7C6DE;font-weight:700;}
     <a class="card" href="rider-pass-admin/" aria-label="라이더 패스 · 관리자용 (시·군 지사장) 체험하기">
       <div class="thumb">
         <img src="thumbs/02-rider-pass-admin.png" width="430" height="760" alt="라이더 패스 · 관리자용 (시·군 지사장) 실제 화면 썸네일" loading="lazy">
-        <span class="tno a">02</span>
       </div>
       <div class="card-body">
         <div class="chips">
+          <span class="chip num a">02</span>
           <span class="chip track-a">트랙 A · 자격·조직</span>
           <span class="chip role">시·군 지사장</span>
         </div>
@@ -241,10 +239,10 @@ footer.foot b{color:#B7C6DE;font-weight:700;}
     <a class="card" href="rider-pass-branch/" aria-label="라이더 패스 · 지회장용 (시·도 지회) 체험하기">
       <div class="thumb">
         <img src="thumbs/03-rider-pass-branch.png" width="430" height="760" alt="라이더 패스 · 지회장용 (시·도 지회) 실제 화면 썸네일" loading="lazy">
-        <span class="tno a">03</span>
       </div>
       <div class="card-body">
         <div class="chips">
+          <span class="chip num a">03</span>
           <span class="chip track-a">트랙 A · 자격·조직</span>
           <span class="chip role">시·도 지회장</span>
         </div>
@@ -257,10 +255,10 @@ footer.foot b{color:#B7C6DE;font-weight:700;}
     <a class="card" href="delivery-rider/" aria-label="배달용 · 라이더 앱 체험하기">
       <div class="thumb">
         <img src="thumbs/04-delivery-rider.png" width="430" height="760" alt="배달용 · 라이더 앱 실제 화면 썸네일" loading="lazy">
-        <span class="tno b">04</span>
       </div>
       <div class="card-body">
         <div class="chips">
+          <span class="chip num b">04</span>
           <span class="chip track-b">트랙 B · 배달·배차</span>
           <span class="chip role">배달 라이더</span>
         </div>
@@ -273,10 +271,10 @@ footer.foot b{color:#B7C6DE;font-weight:700;}
     <a class="card" href="delivery-dispatch/" aria-label="배달용 · 관제 앱 체험하기">
       <div class="thumb">
         <img src="thumbs/05-delivery-dispatch.png" width="430" height="760" alt="배달용 · 관제 앱 실제 화면 썸네일" loading="lazy">
-        <span class="tno b">05</span>
       </div>
       <div class="card-body">
         <div class="chips">
+          <span class="chip num b">05</span>
           <span class="chip track-b">트랙 B · 배달·배차</span>
           <span class="chip role">배차 관제</span>
         </div>
