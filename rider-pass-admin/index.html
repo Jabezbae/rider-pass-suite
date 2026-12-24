@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>라이더 패스 · 관리자용 (시·군 지사장)</title>
+<style>
+:root {
+  --bg: #F2F5F9; --surface: #FFFFFF; --surface-2: #F8FAFC;
+  --text: #0F172A; --muted: #526071; --border: #E2E8F0;
+  --accent: #0B5FFF; --accent-soft: #E8F0FF;
+  --ok: #059669; --ok-bg: #ECFDF5; --ok-bd: #A7F3D0;
+  --warn: #D97706; --warn-bg: #FFFBEB; --warn-bd: #FDE68A;
+  --bad: #DC2626; --bad-bg: #FEF2F2; --bad-bd: #FECACA;
+  --shadow: 0 8px 24px rgba(15,23,42,0.06);
+  --r: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0A101D; --surface: #121A2B; --surface-2: #182236;
+    --text: #F1F5F9; --muted: #94A3B8; --border: #243047;
+    --accent: #4C8BFF; --accent-soft: rgba(76,139,255,0.16);
+    --ok: #34D399; --ok-bg: rgba(16,185,129,0.14); --ok-bd: rgba(52,211,153,0.35);
+    --warn: #FBBF24; --warn-bg: rgba(245,158,11,0.14); --warn-bd: rgba(251,191,36,0.35);
+    --bad: #F87171; --bad-bg: rgba(239,68,68,0.14); --bad-bd: rgba(248,113,113,0.35);
+    --shadow: 0 10px 26px rgba(0,0,0,0.35);
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--text);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5; overflow-x: hidden;
+}
+.mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+.app { max-width: 960px; margin: 0 auto; padding: 16px 16px calc(92px + env(safe-area-inset-bottom)); }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.topbar h1 { margin: 0; font-size: 19px; font-weight: 800; }
+.topbar p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+.pill {
+  flex-shrink: 0; padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(11,95,255,0.22);
+}
+
+.branch-bar {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 8px 12px;
+}
+.branch-bar label { font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.branch-bar select {
+  flex: 1; min-height: 40px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 0 10px;
+}
+
+.tabbar {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 5px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+.tab-btn {
+  appearance: none; border: none; background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12.5px; font-weight: 700; min-height: 44px;
+  border-radius: 10px; cursor: pointer; padding: 6px 4px;
+}
+.tab-btn.active { background: var(--text); color: var(--surface); }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 13px; }
+@media (min-width: 720px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 13px; box-shadow: var(--shadow); }
+.kpi .kl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.kpi .kv { font-size: 22px; font-weight: 800; margin-top: 3px; }
+.kpi .kv.ok { color: var(--ok); }
+.kpi .kv.warn { color: var(--warn); }
+.kpi .kv.bad { color: var(--bad); }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 15px; box-shadow: var(--shadow); margin-bottom: 13px;
+}
+.card h3 { margin: 0 0 3px; font-size: 15.5px; font-weight: 800; }
+.card .sub { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+
+.task-item {
+  border: 1px solid var(--border); border-radius: 13px; padding: 12px;
+  background: var(--surface-2); margin-bottom: 9px;
+}
+.task-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.task-name { font-size: 14px; font-weight: 800; }
+.task-meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+
+.badge { font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; flex-shrink: 0; }
+.badge.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-bd); }
+.badge.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-bd); }
+.badge.bad { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-bd); }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn {
+  appearance: none; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-family: inherit; font-size: 12.5px; font-weight: 700; min-height: 40px; padding: 7px 11px;
+  border-radius: 10px; cursor: pointer;
+}
+.btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+.btn.warn { background: var(--warn); border-color: var(--warn); color: #fff; }
+.btn.bad { background: var(--bad); border-color: var(--bad); color: #fff; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; width: 100%; min-height: 44px; font-size: 13.5px; }
+
+.field { margin-bottom: 10px; }
+.field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 42px; padding: 9px 11px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  font-family: inherit; font-size: 13.5px;
+}
+.field textarea { min-height: 74px; resize: vertical; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+.log-item {
+  border-left: 3px solid var(--accent); padding: 8px 10px;
+  background: var(--surface-2); border-radius: 0 10px 10px 0; margin-bottom: 8px;
+  font-size: 12.5px;
+}
+.log-item .lt { font-size: 11px; color: var(--muted); }
+
+.msg-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+  padding: 9px; font-size: 12.5px; color: var(--muted); margin-top: 6px;
+  user-select: all; -webkit-user-select: all;
+}
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(20px);
+  background: #0F172A; color: #fff; padding: 10px 16px; border-radius: 12px;
+  font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s ease; z-index: 99;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.footer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 14px; }
+
+/* ── 5종 시연 세트 공통: 목차 복귀 바 (배포용 추가) ── */
+.suite-nav{position:sticky;top:0;z-index:90;display:flex;align-items:center;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--border);}
+.suite-nav a{display:inline-flex;align-items:center;gap:4px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:800;line-height:1.2;letter-spacing:-0.01em;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);}
+.suite-nav a:hover{border-color:var(--accent);color:var(--accent);}
+</style>
+</head>
+<body>
+<nav class="suite-nav" aria-label="5종 시연 세트 목차"><a href="../">← 5종 목차</a></nav>
+<div class="app">
+  <header class="topbar">
+    <div>
+      <h1>라이더 패스 · 관리자용</h1>
+      <p>지부 소속 라이더 6대 실무 관리 · 처리 이력 지회장 연동 설계</p>
+    </div>
+    <span class="pill">지부 관리자</span>
+  </header>
+
+  <div class="branch-bar">
+    <label for="sel-branch">담당 지회</label>
+    <select id="sel-branch">
+      <option value="대전지회">대전지회 (표본)</option>
+      <option value="세종지회">세종지회 (표본)</option>
+      <option value="서울지회">서울지회 (표본)</option>
+      <option value="경기지회">경기지회 (표본)</option>
+      <option value="인천지회">인천지회 (표본)</option>
+      <option value="충북지회">충북지회 (표본)</option>
+      <option value="충남지회">충남지회 (표본)</option>
+      <option value="부산지회">부산지회 (표본)</option>
+      <option value="대구지회">대구지회 (표본)</option>
+      <option value="울산지회">울산지회 (표본)</option>
+      <option value="광주지회">광주지회 (표본)</option>
+      <option value="강원지회">강원지회 (표본)</option>
+      <option value="전북지회">전북지회 (표본)</option>
+      <option value="전남지회">전남지회 (표본)</option>
+      <option value="경북지회">경북지회 (표본)</option>
+      <option value="경남지회">경남지회 (표본)</option>
+      <option value="제주지회">제주지회 (표본)</option>
+      <option value="중앙회 (경기 시흥)">중앙회 (경기 시흥)</option>
+    </select>
+  </div>
+
+  <nav class="tabbar" aria-label="관리자 업무 메뉴">
+    <button class="tab-btn active" data-tab="members">가입·자격 심사</button>
+    <button class="tab-btn" data-tab="renew">만기·교육</button>
+    <button class="tab-btn" data-tab="incident">사고·민원</button>
+    <button class="tab-btn" data-tab="log">공지·처리로그</button>
+  </nav>
+
+  <!-- KPI Summary -->
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kl">소속 라이더</div><div id="k-total" class="kv mono">0명</div></div>
+    <div class="kpi"><div class="kl">적격 승인</div><div id="k-ok" class="kv ok mono">0명</div></div>
+    <div class="kpi"><div class="kl">보완·임박</div><div id="k-warn" class="kv warn mono">0명</div></div>
+    <div class="kpi"><div class="kl">정지·사고 건</div><div id="k-bad" class="kv bad mono">0건</div></div>
+  </div>
+
+  <!-- TAB 1: MEMBER APPROVAL & SUSPEND/RESTORE -->
+  <section id="tab-members" class="panel active">
+    <div class="card">
+      <h3>① 신규 가입·5중 서류 심사 / ④ 운행 정지·복귀</h3>
+      <p class="sub">버튼을 누르면 상태가 바뀌고, 지회장님 보고용 처리 로그에 즉시 기록됩니다.</p>
+      <div id="member-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: INSURANCE & EDUCATION RENEWAL -->
+  <section id="tab-renew" class="panel">
+    <div class="card">
+      <h3>② 보험·면허 만기 갱신 / ③ 안전교육 이수 관리</h3>
+      <p class="sub">D-30 이내 만기 임박·미이수 라이더 대상 문자 초안(길게 눌러 복사) 및 완료 체크</p>
+      <div id="renew-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: INCIDENT & COMPLAINT LOG -->
+  <section id="tab-incident" class="panel">
+    <div class="card">
+      <h3>⑤ 사고·민원 초동 기록 등록</h3>
+      <p class="sub">등록한 기록은 지회장 앱에 실시간 집계되는 구조로 설계됐습니다.</p>
+      <div class="grid-2">
+        <div class="field">
+          <label for="inc-rider">대상 라이더</label>
+          <input id="inc-rider" type="text" placeholder="예: 김민수" value="김민수">
+        </div>
+        <div class="field">
+          <label for="inc-type">유형</label>
+          <select id="inc-type">
+            <option value="교통사고 접수">교통사고 접수</option>
+            <option value="고객 민원">고객 민원</option>
+            <option value="보험 미갱신 위반">보험 미갱신 위반</option>
+            <option value="안전교육 미이수">안전교육 미이수</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="inc-note">초동 조치 내용</label>
+        <textarea id="inc-note" placeholder="발생 일시·현장 조치·보험 접수 여부 등 간단히 기록"></textarea>
+      </div>
+      <button id="btn-add-inc" class="btn primary" type="button">초동 기록 저장 (지회장 보고 반영)</button>
+    </div>
+
+    <div class="card">
+      <h3>접수된 사고·민원 내역</h3>
+      <div id="inc-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: NOTICE & AUDIT LOG -->
+  <section id="tab-log" class="panel">
+    <div class="card">
+      <h3>⑥ 지부 공지·안내 문자 발송 기록</h3>
+      <p class="sub">누구에게 언제 안내했는지 기록을 남깁니다.</p>
+      <div class="field">
+        <label for="noti-text">안내 문구</label>
+        <input id="noti-text" type="text" value="이번 주 유상운송보험 갱신 및 정기 보수교육 일정을 확인해 주세요.">
+      </div>
+      <button id="btn-add-noti" class="btn primary" type="button">발송 이력 기록</button>
+    </div>
+
+    <div class="card">
+      <h3>지회장님 전송용 처리 로그 (실시간 기록 시연)</h3>
+      <p class="sub">이 지부에서 처리한 승인·정지·갱신·사고·공지 이력이 전부 쌓입니다.</p>
+      <div id="audit-log"></div>
+    </div>
+  </section>
+
+  <div class="footer">
+    시연용 지부 관리자 화면 · 실제 운영 시 공용 DB를 통해 지회장 앱으로 자동 전송됩니다.
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+(function () {
+  const REF_TODAY = new Date("2026-12-25T00:00:00+09:00");
+  const DEFAULT_MEMBERS = [
+    { id: "RP-0412", name: "김민수", branch: "대전지회", status: "ok", insDate: "2027-08-15", eduDone: true, note: "5중 확인 완료" },
+    { id: "RP-0519", name: "박지훈", branch: "대전지회", status: "warn", insDate: "2027-01-08", eduDone: true, note: "보험 만기 D-14" },
+    { id: "RP-0604", name: "최서연", branch: "대전지회", status: "bad", insDate: "2027-05-22", eduDone: false, note: "범죄경력 회보서·교육 미이수" },
+    { id: "RP-0711", name: "정태우", branch: "세종지회", status: "ok", insDate: "2027-10-03", eduDone: true, note: "5중 확인 완료" },
+    { id: "RP-0830", name: "한지혜", branch: "서울지회", status: "warn", insDate: "2027-01-12", eduDone: true, note: "보험 만기 D-18" }
+  ];
+
+  function loadJson(key, fallback) {
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+  }
+  function saveJson(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+  let members = loadJson("rpm_members", DEFAULT_MEMBERS);
+  let incidents = loadJson("rpm_incidents", [
+    { time: "2026-12-24 18:20", branch: "대전지회", rider: "박지훈", type: "교통사고 접수", note: "경미한 접촉사고 · 보험사 접수 완료, 인명피해 없음", state: "처리 중" }
+  ]);
+  let logs = loadJson("rpm_logs", [
+    { time: "2026-12-24 18:22", text: "[대전지회] 박지훈 사고 초동 기록 등록 → 지회장 보고 큐 대기" }
+  ]);
+
+  function toast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+  function nowStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+  }
+  function daysUntil(s) {
+    return Math.ceil((new Date(s + "T00:00:00+09:00").getTime() - REF_TODAY.getTime()) / 86400000);
+  }
+  function addLog(text) {
+    logs.unshift({ time: nowStr(), text });
+    saveJson("rpm_logs", logs);
+  }
+
+  function renderAll() {
+    const okCnt = members.filter(m => m.status === "ok").length;
+    const warnCnt = members.filter(m => m.status === "warn").length;
+    const badCnt = members.filter(m => m.status === "bad").length + incidents.length;
+    document.getElementById("k-total").textContent = `${members.length}명`;
+    document.getElementById("k-ok").textContent = `${okCnt}명`;
+    document.getElementById("k-warn").textContent = `${warnCnt}명`;
+    document.getElementById("k-bad").textContent = `${badCnt}건`;
+
+    const ml = document.getElementById("member-list");
+    ml.innerHTML = members.map((m, i) => {
+      const lbl = m.status === "ok" ? "적격 승인" : (m.status === "warn" ? "보완·임박" : "운행 정지");
+      return `
+        <div class="task-item">
+          <div class="task-head">
+            <span class="task-name">${m.name} <span class="mono" style="font-size:11.5px;color:var(--muted);">${m.id}</span></span>
+            <span class="badge ${m.status}">${lbl}</span>
+          </div>
+          <div class="task-meta">${m.branch} · 보험 만기 ${m.insDate} · 교육 ${m.eduDone ? "이수" : "미이수"} · ${m.note}</div>
+          <div class="btn-row">
+            <button class="btn ok" data-act="approve" data-idx="${i}">승인/복귀</button>
+            <button class="btn warn" data-act="hold" data-idx="${i}">보완 요청</button>
+            <button class="btn bad" data-act="suspend" data-idx="${i}">운행 정지</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    ml.querySelectorAll("button[data-act]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.dataset.idx);
+        const act = btn.dataset.act;
+        const m = members[i];
+        if (act === "approve") { m.status = "ok"; m.eduDone = true; m.note = "관리자 승인 완료"; addLog(`[${m.branch}] ${m.name} 적격 승인/복귀 처리`); }
+        if (act === "hold") { m.status = "warn"; m.note = "서류 보완 요청 중"; addLog(`[${m.branch}] ${m.name} 서류 보완 요청`); }
+        if (act === "suspend") { m.status = "bad"; m.note = "관리자 직권 운행 정지"; addLog(`[${m.branch}] ${m.name} 운행 정지 처리 (지회장 보고)`); }
+        saveJson("rpm_members", members);
+        renderAll();
+        toast(`${m.name} 님 상태 변경 & 로그 기록 완료`);
+      });
+    });
+
+    const rl = document.getElementById("renew-list");
+    rl.innerHTML = members.filter(m => m.status !== "ok" || !m.eduDone || daysUntil(m.insDate) <= 30).map(m => {
+      const dl = daysUntil(m.insDate);
+      const msg = `[${m.branch} 안내] ${m.name} 님, 유상운송보험(만기 ${m.insDate}, D-${dl}) 갱신 및 법정 안전교육 이수 확인이 필요합니다.`;
+      return `
+        <div class="task-item">
+          <div class="task-head">
+            <span class="task-name">${m.name} · ${m.branch}</span>
+            <span class="badge ${m.eduDone ? 'warn' : 'bad'}">${m.eduDone ? '보험 D-' + dl : '교육 미이수'}</span>
+          </div>
+          <div class="msg-box">${msg}</div>
+        </div>
+      `;
+    }).join("") || `<div class="task-meta">현재 만기 임박·미이수 대상자가 없습니다.</div>`;
+
+    document.getElementById("inc-list").innerHTML = incidents.map(it => `
+      <div class="task-item">
+        <div class="task-head">
+          <span class="task-name">${it.rider} · ${it.type}</span>
+          <span class="badge warn">${it.state}</span>
+        </div>
+        <div class="task-meta">${it.branch} · ${it.time}</div>
+        <div style="font-size:12.5px;">${it.note}</div>
+      </div>
+    `).join("");
+
+    document.getElementById("audit-log").innerHTML = logs.map(l => `
+      <div class="log-item"><div class="lt mono">${l.time}</div><div>${l.text}</div></div>
+    `).join("");
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + btn.dataset.tab));
+    });
+  });
+
+  document.getElementById("btn-add-inc").addEventListener("click", () => {
+    const branch = document.getElementById("sel-branch").value;
+    const rider = (document.getElementById("inc-rider").value || "").trim() || "미상";
+    const type = document.getElementById("inc-type").value;
+    const note = (document.getElementById("inc-note").value || "").trim() || "현장 초동 확인 중";
+    incidents.unshift({ time: nowStr(), branch, rider, type, note, state: "지회장 보고됨" });
+    saveJson("rpm_incidents", incidents);
+    addLog(`[${branch}] ${rider} ${type} 등록 → 지회장 보고 완료`);
+    document.getElementById("inc-note").value = "";
+    renderAll();
+    toast("초동 기록 저장 & 지회장 보고 반영!");
+  });
+
+  document.getElementById("btn-add-noti").addEventListener("click", () => {
+    const branch = document.getElementById("sel-branch").value;
+    const txt = (document.getElementById("noti-text").value || "").trim();
+    if (!txt) return;
+    addLog(`[${branch}] 전체 공지·문자 발송: ${txt}`);
+    renderAll();
+    toast("공지 발송 이력이 기록됐어요");
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>라이더 패스 &amp; 배달 플랫폼 · 5종 시연 세트</title>
+<meta name="description" content="협회 관계자 샘플 체험용 시연 세트. 자격·조직 관리 3종(라이더·관리자·지회장)과 배달·배차 2종(라이더 앱·관제 앱). 라이더 패스 ‘운행 적격’일 때만 출근·콜 수락·배차가 켜지는 구조. 모든 화면은 가상 시연 데이터입니다.">
+<link rel="canonical" href="https://jabezbae.github.io/rider-pass-suite/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="라이더 패스 &amp; 배달 플랫폼 5종 시연 세트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="라이더 패스 &amp; 배달 플랫폼 · 5종 시연 세트">
+<meta property="og:description" content="자격·조직 관리 3종 + 배달·배차 2종. 라이더 패스 ‘운행 적격’일 때만 출근·콜 수락·배차가 켜지는 구조를 관계자 샘플로 체험해 보세요. (가상 시연 데이터)">
+<meta property="og:url" content="https://jabezbae.github.io/rider-pass-suite/">
+<meta property="og:image" content="https://jabezbae.github.io/rider-pass-suite/thumbs/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="라이더 패스 &amp; 배달 플랫폼 5종 시연 세트 — 5개 실제 화면 미리보기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="라이더 패스 &amp; 배달 플랫폼 · 5종 시연 세트">
+<meta name="twitter:description" content="자격·조직 관리 3종 + 배달·배차 2종. 라이더 패스 ‘운행 적격’일 때만 출근·콜 수락·배차가 켜지는 구조. (가상 시연 데이터)">
+<meta name="twitter:image" content="https://jabezbae.github.io/rider-pass-suite/thumbs/og-cover.png">
+<meta name="theme-color" content="#0A1226">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B5FFF'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='%23fff' text-anchor='middle'%3ERP%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy-950:#070D1B;
+  --navy-900:#0A1226;
+  --navy-800:#101C36;
+  --navy-700:#17264A;
+  --line:rgba(148,163,184,0.18);
+  --line-strong:rgba(148,163,184,0.32);
+  --white:#FFFFFF;
+  --ink:#0F172A;
+  --ink-muted:#526071;
+  --blue:#2F6BFF;
+  --blue-soft:#E8F0FF;
+  --emerald:#10B981;
+  --emerald-soft:rgba(16,185,129,0.14);
+  --amber:#F59E0B;
+  --amber-soft:rgba(245,158,11,0.14);
+  --sky:#38BDF8;
+  --shadow-card:0 22px 50px rgba(2,8,23,0.45);
+  --radius:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;padding:0;
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;
+  color:#E6ECF7;line-height:1.55;letter-spacing:-0.01em;
+  background:
+    radial-gradient(1100px 520px at 12% -8%, rgba(47,107,255,0.24), transparent 62%),
+    radial-gradient(900px 480px at 100% 4%, rgba(16,185,129,0.14), transparent 60%),
+    linear-gradient(180deg, var(--navy-900) 0%, var(--navy-950) 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+}
+a{color:inherit;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 64px;}
+
+/* ───── Header ───── */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 8px;}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:0.06em;color:#9FB4D8;text-transform:uppercase;}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2F6BFF,#10B981);display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;letter-spacing:0;}
+.top .sample-chip{font-size:11.5px;font-weight:700;color:#9FB4D8;border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap;}
+
+.hero{padding:22px 0 6px;}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);white-space:nowrap;}
+.badge.sample{background:var(--emerald-soft);color:#6EE7B7;border-color:rgba(52,211,153,0.36);}
+.badge.sample::before{content:"";width:7px;height:7px;border-radius:50%;background:#34D399;box-shadow:0 0 0 3px rgba(52,211,153,0.22);}
+.badge.plain{background:rgba(148,163,184,0.08);color:#B9C7DE;}
+h1.hero-title{
+  margin:0;font-size:clamp(28px,6.2vw,48px);font-weight:900;line-height:1.18;letter-spacing:-0.035em;color:#fff;
+  word-break:keep-all;
+}
+h1.hero-title .accent{background:linear-gradient(90deg,#7FB2FF 0%,#5EEAD4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero-sub{margin:14px 0 0;font-size:clamp(14.5px,2.2vw,17px);color:#B7C6DE;max-width:760px;word-break:keep-all;}
+.hero-sub b{color:#fff;font-weight:800;}
+
+/* ───── Linkage strip ───── */
+.linkage{
+  margin-top:24px;border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(135deg, rgba(23,38,74,0.9), rgba(10,18,38,0.9));
+  padding:18px 18px 16px;box-shadow:0 18px 44px rgba(2,8,23,0.35);
+}
+.linkage .lead{font-size:11.5px;font-weight:800;letter-spacing:0.08em;color:#7E97BF;text-transform:uppercase;margin-bottom:10px;}
+.linkage .sentence{font-size:clamp(15px,2.4vw,19px);font-weight:800;color:#fff;line-height:1.45;word-break:keep-all;}
+.linkage .sentence em{font-style:normal;color:#6EE7B7;}
+.flow{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px;}
+@media (min-width:760px){.flow{grid-template-columns:1fr auto 1fr;align-items:stretch;}}
+.flow-box{border:1px solid var(--line);border-radius:16px;padding:13px 14px;background:rgba(7,13,27,0.55);}
+.flow-box .ft{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:900;margin-bottom:4px;}
+.flow-box .ft .dot{width:8px;height:8px;border-radius:50%;}
+.flow-box.a .ft{color:#8FB6FF;}
+.flow-box.a .ft .dot{background:#2F6BFF;}
+.flow-box.b .ft{color:#FBD38D;}
+.flow-box.b .ft .dot{background:#F59E0B;}
+.flow-box p{margin:0;font-size:13.5px;color:#B7C6DE;word-break:keep-all;}
+.flow-arrow{display:grid;place-items:center;font-size:20px;font-weight:900;color:#6EE7B7;padding:2px 6px;}
+
+/* ───── Section title ───── */
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:36px 0 14px;flex-wrap:wrap;}
+.sec-head h2{margin:0;font-size:20px;font-weight:900;color:#fff;letter-spacing:-0.02em;}
+.sec-head span{font-size:12.5px;color:#8DA3C4;}
+
+/* ───── Cards ───── */
+.grid{display:grid;grid-template-columns:1fr;gap:16px;}
+@media (min-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (min-width:1040px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}}
+
+.card{
+  display:flex;flex-direction:column;overflow:hidden;text-decoration:none;
+  background:#fff;color:var(--ink);border-radius:var(--radius);
+  box-shadow:var(--shadow-card);
+  border:1px solid rgba(255,255,255,0.08);
+  transition:transform .16s ease, box-shadow .16s ease;
+  min-width:0;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 28px 60px rgba(2,8,23,0.55);}
+.card:focus-visible{outline:3px solid #5EEAD4;outline-offset:3px;}
+.thumb{
+  position:relative;background:#E9EEF6;aspect-ratio:430/760;overflow:hidden;
+  border-bottom:1px solid #E2E8F0;
+}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;}
+.thumb .tno{
+  position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:10px;
+  display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;
+  background:rgba(10,18,38,0.86);backdrop-filter:blur(6px);
+  box-shadow:0 4px 12px rgba(2,8,23,0.35);
+}
+.thumb .tno.a{background:rgba(11,95,255,0.92);}
+.thumb .tno.b{background:rgba(217,119,6,0.94);}
+.card-body{display:flex;flex-direction:column;gap:8px;padding:15px 16px 16px;flex:1;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;letter-spacing:-0.01em;white-space:nowrap;}
+.chip.track-a{background:#E8F0FF;color:#0B4FD6;}
+.chip.track-b{background:#FFF4E0;color:#B45309;}
+.chip.role{background:#0F172A;color:#fff;}
+.card h3{margin:2px 0 0;font-size:17.5px;font-weight:900;line-height:1.3;letter-spacing:-0.025em;color:#0B1426;word-break:keep-all;}
+.card h3 small{display:block;font-size:12px;font-weight:700;color:#64748B;margin-top:3px;letter-spacing:-0.01em;}
+.card p{margin:0;font-size:13.5px;line-height:1.55;color:#43536A;word-break:keep-all;}
+.card .cta{
+  margin-top:auto;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:12px 14px;border-radius:13px;font-size:14px;font-weight:900;letter-spacing:-0.01em;
+  background:#0B1226;color:#fff;transition:background .14s ease;
+}
+.card:hover .cta{background:#1D4ED8;}
+.card .cta .arrow{display:inline-block;transition:transform .14s ease;}
+.card:hover .cta .arrow{transform:translateX(3px);}
+
+/* ───── Notes ───── */
+.notes{margin-top:30px;display:grid;grid-template-columns:1fr;gap:12px;}
+@media (min-width:760px){.notes{grid-template-columns:1.15fr 0.85fr;}}
+.note{border:1px solid var(--line);border-radius:18px;padding:16px 17px;background:rgba(16,28,54,0.55);}
+.note h4{margin:0 0 8px;font-size:13.5px;font-weight:900;color:#DCE6F7;letter-spacing:-0.01em;}
+.note ul{margin:0;padding-left:17px;font-size:13px;color:#A9BAD4;line-height:1.7;}
+.note li::marker{color:#5EEAD4;}
+.note p{margin:0;font-size:13px;color:#A9BAD4;line-height:1.7;word-break:keep-all;}
+
+footer.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;font-size:12px;color:#7E93B5;}
+footer.foot b{color:#B7C6DE;font-weight:700;}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand"><span class="mark">RP</span><span>RIDER PASS &amp; DELIVERY SUITE</span></div>
+    <span class="sample-chip">DEMO · 2026</span>
+  </div>
+
+  <header class="hero">
+    <div class="badge-row">
+      <span class="badge sample">관계자 샘플 체험용 · 가상 시연 데이터</span>
+      <span class="badge plain">모바일 화면 기준 · 별도 설치 없이 바로 체험</span>
+    </div>
+    <h1 class="hero-title">라이더 패스 &amp; 배달 플랫폼<br><span class="accent">5종 시연 세트</span></h1>
+    <p class="hero-sub">자격·조직 관리 <b>3종</b>과 배달·배차 <b>2종</b>이 하나의 흐름으로 연결됩니다. <b>라이더 패스 ‘운행 적격’일 때만 출근·콜 수락·배차가 켜지는 구조</b>를 화면에서 직접 눌러 확인해 보세요.</p>
+  </header>
+
+  <section class="linkage" aria-label="트랙 A와 트랙 B 연동 구조">
+    <div class="lead">TRACK A → TRACK B · 연동 구조 한 줄 요약</div>
+    <div class="sentence">라이더 패스 <em>‘운행 적격’</em>일 때만 출근·콜 수락·배차가 켜지는 구조</div>
+    <div class="flow">
+      <div class="flow-box a">
+        <div class="ft"><span class="dot"></span>트랙 A · 자격·조직 3종</div>
+        <p>라이더용·관리자용·지회장용 — 5중 법정 자격을 심사해 ‘운행 적격’ 패스를 발급·갱신하고, 시·군 지사 → 시·도 지회 → 중앙회 보고로 집계합니다.</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-box b">
+        <div class="ft"><span class="dot"></span>트랙 B · 배달·배차 2종</div>
+        <p>배달용 라이더 앱·관제 앱 — ‘운행 적격’인 라이더만 출근·콜 수락·배차가 가능하고, 자격 정지 라이더는 배차가 자동 잠금됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2>5종 앱 · 실제 화면 미리보기</h2>
+    <span>카드를 누르면 해당 앱 화면으로 바로 이동합니다</span>
+  </div>
+
+  <main class="grid">
+
+    <a class="card" href="rider-pass-rider/" aria-label="라이더 패스 · 라이더용 체험하기">
+      <div class="thumb">
+        <img src="thumbs/01-rider-pass-rider.png" width="430" height="760" alt="라이더 패스 · 라이더용 실제 화면 썸네일" loading="lazy">
+        <span class="tno a">01</span>
+      </div>
+      <div class="card-body">
+        <div class="chips">
+          <span class="chip track-a">트랙 A · 자격·조직</span>
+          <span class="chip role">라이더용</span>
+        </div>
+        <h3>라이더 패스 · 라이더용</h3>
+        <p>5중 법정 자격 현황과 내 QR 패스를 한 화면에. 서류·보험 갱신 제출, 법정 교육·협회 혜택 안내까지 담았습니다.</p>
+        <span class="cta">바로 체험하기 <span class="arrow" aria-hidden="true">→</span></span>
+      </div>
+    </a>
+
+    <a class="card" href="rider-pass-admin/" aria-label="라이더 패스 · 관리자용 (시·군 지사장) 체험하기">
+      <div class="thumb">
+        <img src="thumbs/02-rider-pass-admin.png" width="430" height="760" alt="라이더 패스 · 관리자용 (시·군 지사장) 실제 화면 썸네일" loading="lazy">
+        <span class="tno a">02</span>
+      </div>
+      <div class="card-body">
+        <div class="chips">
+          <span class="chip track-a">트랙 A · 자격·조직</span>
+          <span class="chip role">시·군 지사장</span>
+        </div>
+        <h3>라이더 패스 · 관리자용 <small>(시·군 지사장)</small></h3>
+        <p>소속 라이더 가입·자격 심사, 보험·교육 만기 관리, 사고·민원 초동 기록. 처리 결과는 지회장 보고용 로그에 바로 쌓입니다.</p>
+        <span class="cta">바로 체험하기 <span class="arrow" aria-hidden="true">→</span></span>
+      </div>
+    </a>
+
+    <a class="card" href="rider-pass-branch/" aria-label="라이더 패스 · 지회장용 (시·도 지회) 체험하기">
+      <div class="thumb">
+        <img src="thumbs/03-rider-pass-branch.png" width="430" height="760" alt="라이더 패스 · 지회장용 (시·도 지회) 실제 화면 썸네일" loading="lazy">
+        <span class="tno a">03</span>
+      </div>
+      <div class="card-body">
+        <div class="chips">
+          <span class="chip track-a">트랙 A · 자격·조직</span>
+          <span class="chip role">시·도 지회장</span>
+        </div>
+        <h3>라이더 패스 · 지회장용 <small>(시·도 지회)</small></h3>
+        <p>산하 시·군 지사별 적격률 집계와 지사장 처리 로그 확인, 중앙회 제출용 월간 지회 실적 CSV 내려받기.</p>
+        <span class="cta">바로 체험하기 <span class="arrow" aria-hidden="true">→</span></span>
+      </div>
+    </a>
+
+    <a class="card" href="delivery-rider/" aria-label="배달용 · 라이더 앱 체험하기">
+      <div class="thumb">
+        <img src="thumbs/04-delivery-rider.png" width="430" height="760" alt="배달용 · 라이더 앱 실제 화면 썸네일" loading="lazy">
+        <span class="tno b">04</span>
+      </div>
+      <div class="card-body">
+        <div class="chips">
+          <span class="chip track-b">트랙 B · 배달·배차</span>
+          <span class="chip role">배달 라이더</span>
+        </div>
+        <h3>배달용 · 라이더 앱</h3>
+        <p>라이더 패스가 ‘운행 적격’일 때만 출근과 콜 수락이 켜집니다. 픽업 → 전달 완료 처리와 오늘 정산 합계까지.</p>
+        <span class="cta">바로 체험하기 <span class="arrow" aria-hidden="true">→</span></span>
+      </div>
+    </a>
+
+    <a class="card" href="delivery-dispatch/" aria-label="배달용 · 관제 앱 체험하기">
+      <div class="thumb">
+        <img src="thumbs/05-delivery-dispatch.png" width="430" height="760" alt="배달용 · 관제 앱 실제 화면 썸네일" loading="lazy">
+        <span class="tno b">05</span>
+      </div>
+      <div class="card-body">
+        <div class="chips">
+          <span class="chip track-b">트랙 B · 배달·배차</span>
+          <span class="chip role">배차 관제</span>
+        </div>
+        <h3>배달용 · 관제 앱</h3>
+        <p>신규 콜 접수와 적격 라이더 배차. 자격 정지 라이더는 배차가 자동 잠금되고, 진행·완료 현황을 실시간으로 집계합니다.</p>
+        <span class="cta">바로 체험하기 <span class="arrow" aria-hidden="true">→</span></span>
+      </div>
+    </a>
+
+  </main>
+
+  <section class="notes" aria-label="체험 안내">
+    <div class="note">
+      <h4>체험 안내</h4>
+      <ul>
+        <li>각 앱 화면 왼쪽 위의 <b>‘← 5종 목차’</b> 버튼을 누르면 언제든 이 페이지로 돌아옵니다.</li>
+        <li>트랙 A(01~03)에서 ‘운행 적격’ 상태를 만들고, 트랙 B(04~05)에서 출근·콜 수락·배차가 켜지는 흐름을 이어서 눌러 보세요.</li>
+        <li>모든 화면은 <b>가상 시연 데이터</b>이며 외부 서버로 아무것도 전송하지 않습니다. 입력·변경 내용은 체험 중인 기기에만 저장됩니다.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h4>개인정보 안내</h4>
+      <p>이 시연 세트에는 실제 개인정보가 포함되어 있지 않습니다. 이름·연락처·주소·자격 정보는 모두 가상 예시이며, 실제 민감정보는 입력하지 마세요.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span><b>라이더 패스 &amp; 배달 플랫폼 · 5종 시연 세트</b> — 관계자 샘플 체험용</span>
+    <span>Track A 자격·조직 3종 + Track B 배달·배차 2종 · 가상 시연 데이터</span>
+  </footer>
+
+</div>
+</body>
+</html>

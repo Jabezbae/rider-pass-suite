@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>배달용 · 관제 앱</title>
+<style>
+:root {
+  --bg: #F2F5F9; --surface: #FFFFFF; --surface-2: #F8FAFC;
+  --text: #0F172A; --muted: #526071; --border: #E2E8F0;
+  --accent: #0B5FFF; --accent-soft: #E8F0FF;
+  --ok: #059669; --ok-bg: #ECFDF5; --ok-bd: #A7F3D0;
+  --warn: #D97706; --warn-bg: #FFFBEB; --warn-bd: #FDE68A;
+  --bad: #DC2626; --bad-bg: #FEF2F2; --bad-bd: #FECACA;
+  --shadow: 0 8px 24px rgba(15,23,42,0.06); --r: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0A101D; --surface: #121A2B; --surface-2: #182236;
+    --text: #F1F5F9; --muted: #94A3B8; --border: #243047;
+    --accent: #4C8BFF; --accent-soft: rgba(76,139,255,0.16);
+    --ok: #34D399; --ok-bg: rgba(16,185,129,0.14); --ok-bd: rgba(52,211,153,0.35);
+    --warn: #FBBF24; --warn-bg: rgba(245,158,11,0.14); --warn-bd: rgba(251,191,36,0.35);
+    --bad: #F87171; --bad-bg: rgba(239,68,68,0.14); --bad-bd: rgba(248,113,113,0.35);
+    --shadow: 0 10px 26px rgba(0,0,0,0.35);
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--text);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5; overflow-x: hidden;
+}
+.mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+.app { max-width: 980px; margin: 0 auto; padding: 16px 16px calc(92px + env(safe-area-inset-bottom)); }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 13px; }
+.topbar h1 { margin: 0; font-size: 19px; font-weight: 800; }
+.topbar p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+.pill {
+  flex-shrink: 0; padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+  background: #0F172A; color: #FFFFFF;
+}
+
+.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 13px; }
+@media (min-width: 720px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 13px; box-shadow: var(--shadow); }
+.kpi .kl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.kpi .kv { font-size: 23px; font-weight: 800; margin-top: 3px; }
+.kpi .kv.ok { color: var(--ok); }
+.kpi .kv.warn { color: var(--warn); }
+.kpi .kv.bad { color: var(--bad); }
+
+.tabbar {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 5px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+.tab-btn {
+  appearance: none; border: none; background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 13px; font-weight: 700; min-height: 44px;
+  border-radius: 10px; cursor: pointer;
+}
+.tab-btn.active { background: var(--text); color: var(--surface); }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 15px; box-shadow: var(--shadow); margin-bottom: 13px;
+}
+.card h3 { margin: 0 0 3px; font-size: 15.5px; font-weight: 800; }
+.card .sub { margin: 0 0 11px; font-size: 12.5px; color: var(--muted); }
+
+.item {
+  border: 1px solid var(--border); border-radius: 13px; padding: 12px;
+  background: var(--surface-2); margin-bottom: 9px;
+}
+.it-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.it-title { font-size: 14.5px; font-weight: 800; }
+.it-meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+
+.badge { font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; }
+.badge.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-bd); }
+.badge.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-bd); }
+.badge.bad { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-bd); }
+
+.dispatch-row { display: flex; gap: 8px; align-items: center; }
+.dispatch-row select {
+  flex: 1; min-height: 42px; padding: 0 10px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-family: inherit; font-size: 13px;
+}
+.btn {
+  appearance: none; border: none; border-radius: 10px; min-height: 42px; padding: 8px 14px;
+  font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+}
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.ok { background: var(--ok); color: #fff; }
+.btn.full { width: 100%; min-height: 44px; font-size: 14px; }
+
+.field { margin-bottom: 10px; }
+.field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+.field input {
+  width: 100%; min-height: 42px; padding: 9px 11px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  font-family: inherit; font-size: 13.5px;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(20px);
+  background: #0F172A; color: #fff; padding: 10px 16px; border-radius: 12px;
+  font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s ease; z-index: 99;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.footer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 12px; }
+
+/* ── 5종 시연 세트 공통: 목차 복귀 바 (배포용 추가) ── */
+.suite-nav{position:sticky;top:0;z-index:90;display:flex;align-items:center;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--border);}
+.suite-nav a{display:inline-flex;align-items:center;gap:4px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:800;line-height:1.2;letter-spacing:-0.01em;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);}
+.suite-nav a:hover{border-color:var(--accent);color:var(--accent);}
+</style>
+</head>
+<body>
+<nav class="suite-nav" aria-label="5종 시연 세트 목차"><a href="../">← 5종 목차</a></nav>
+<div class="app">
+  <header class="topbar">
+    <div>
+      <h1>배달용 · 관제 앱</h1>
+      <p>지역 콜 접수 · 적격 라이더 배차 · 지연·완료 실시간 관제</p>
+    </div>
+    <span class="pill">배차 관제</span>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kl">배차 대기 콜</div><div id="k-wait" class="kv warn mono">0건</div></div>
+    <div class="kpi"><div class="kl">배달 진행 중</div><div id="k-run" class="kv mono">0건</div></div>
+    <div class="kpi"><div class="kl">완료 건수</div><div id="k-done" class="kv ok mono">0건</div></div>
+    <div class="kpi"><div class="kl">배차 차단(정지)</div><div id="k-block" class="kv bad mono">0명</div></div>
+  </div>
+
+  <nav class="tabbar" aria-label="관제 메뉴">
+    <button class="tab-btn active" data-tab="board">배차 보드</button>
+    <button class="tab-btn" data-tab="new">신규 콜 접수</button>
+    <button class="tab-btn" data-tab="riders">라이더 상태</button>
+  </nav>
+
+  <!-- TAB 1: DISPATCH BOARD -->
+  <section id="tab-board" class="panel active">
+    <div class="card">
+      <h3>콜 배차 · 진행 현황</h3>
+      <p class="sub">라이더 패스 ‘운행 적격’ 라이더에게만 배차할 수 있도록 정지 라이더는 자동 잠금됩니다.</p>
+      <div id="call-board"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: NEW CALL -->
+  <section id="tab-new" class="panel">
+    <div class="card">
+      <h3>신규 콜 수동 접수 (시연)</h3>
+      <p class="sub">실제 운영에서는 정부/주문 시스템에서 API로 자동 유입되는 영역이에요.</p>
+      <div class="grid-2">
+        <div class="field"><label for="nc-store">가게명</label><input id="nc-store" value="월평 칼국수"></div>
+        <div class="field"><label for="nc-fee">배달료 (원)</label><input id="nc-fee" type="number" value="4800"></div>
+      </div>
+      <div class="field"><label for="nc-to">도착지</label><input id="nc-to" value="서구 월평동 월평타운 202동"></div>
+      <button id="btn-add-call" class="btn primary full" type="button">콜 등록하고 배차 보드로 이동</button>
+    </div>
+  </section>
+
+  <!-- TAB 3: RIDERS -->
+  <section id="tab-riders" class="panel">
+    <div class="card">
+      <h3>출근 라이더 & 자격 연동 상태</h3>
+      <p class="sub">‘라이더 패스’ 적격 여부가 배차 가능 상태를 자동으로 결정합니다.</p>
+      <div id="rider-list"></div>
+    </div>
+  </section>
+
+  <div class="footer">
+    시연용 배달 관제 앱 · 실제 운영 시 라이더용 앱 및 라이더 패스와 공용 DB로 실시간 연동됩니다.
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+(function () {
+  const RIDERS = [
+    { id: "RP-0412", name: "김민수", pass: "ok", work: "대기 중", done: 6 },
+    { id: "RP-0519", name: "박지훈", pass: "ok", work: "배달 중", done: 4 },
+    { id: "RP-0604", name: "최서연", pass: "bad", work: "배차 차단(자격 미달)", done: 0 },
+    { id: "RP-0711", name: "정태우", pass: "ok", work: "대기 중", done: 8 }
+  ];
+
+  const DEFAULT_CALLS = [
+    { id: "D-201", store: "월평 한우국밥", to: "서구 월평동 월평타운 104동", fee: 4500, status: "wait", rider: "" },
+    { id: "D-202", store: "탄방 로스터리", to: "서구 탄방동 오피스텔 3층", fee: 3800, status: "run", rider: "박지훈" },
+    { id: "D-203", store: "봉명 화덕피자", to: "유성구 봉명동 상가 2층", fee: 5400, status: "done", rider: "정태우" }
+  ];
+
+  let calls = (function () {
+    try { const r = localStorage.getItem("dd_calls"); if (r) return JSON.parse(r); } catch (e) {}
+    return DEFAULT_CALLS;
+  })();
+
+  function save() { localStorage.setItem("dd_calls", JSON.stringify(calls)); }
+  function toast(m) {
+    const t = document.getElementById("toast");
+    t.textContent = m; t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function render() {
+    document.getElementById("k-wait").textContent = `${calls.filter(c => c.status === "wait").length}건`;
+    document.getElementById("k-run").textContent = `${calls.filter(c => c.status === "run").length}건`;
+    document.getElementById("k-done").textContent = `${calls.filter(c => c.status === "done").length}건`;
+    document.getElementById("k-block").textContent = `${RIDERS.filter(r => r.pass !== "ok").length}명`;
+
+    const eligible = RIDERS.filter(r => r.pass === "ok");
+
+    document.getElementById("call-board").innerHTML = calls.map(c => {
+      const bCls = c.status === "done" ? "ok" : (c.status === "wait" ? "warn" : "ok");
+      const bTxt = c.status === "done" ? "완료" : (c.status === "wait" ? "배차 대기" : `배달 중 (${c.rider})`);
+      let actionHtml = "";
+      if (c.status === "wait") {
+        actionHtml = `<div class="dispatch-row">
+          <select data-sel="${c.id}">
+            ${eligible.map(r => `<option value="${r.name}">${r.name} (적격 · ${r.work})</option>`).join("")}
+            <option value="" disabled>최서연 (자격 정지 · 배차 차단)</option>
+          </select>
+          <button class="btn primary" data-dispatch="${c.id}">배차</button>
+        </div>`;
+      } else if (c.status === "run") {
+        actionHtml = `<button class="btn ok full" data-finish="${c.id}">배달 완료 처리</button>`;
+      }
+      return `<div class="item">
+        <div class="it-head"><span class="it-title">${c.store} <span class="mono" style="font-size:12px;color:var(--muted);">${c.id}</span></span><span class="badge ${bCls}">${bTxt}</span></div>
+        <div class="it-meta">→ ${c.to} · <b class="mono">${c.fee.toLocaleString("ko-KR")}원</b></div>
+        ${actionHtml}
+      </div>`;
+    }).join("");
+
+    document.querySelectorAll("button[data-dispatch]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.dispatch;
+        const sel = document.querySelector(`select[data-sel="${id}"]`);
+        const c = calls.find(x => x.id === id);
+        if (!c || !sel || !sel.value) return;
+        c.status = "run"; c.rider = sel.value;
+        save(); render(); toast(`${c.store} → ${c.rider} 배차 완료!`);
+      });
+    });
+
+    document.querySelectorAll("button[data-finish]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const c = calls.find(x => x.id === btn.dataset.finish);
+        if (!c) return;
+        c.status = "done"; save(); render(); toast(`${c.store} 배달 완료!`);
+      });
+    });
+
+    document.getElementById("rider-list").innerHTML = RIDERS.map(r => `
+      <div class="item">
+        <div class="it-head">
+          <span class="it-title">${r.name} <span class="mono" style="font-size:11.5px;color:var(--muted);">${r.id}</span></span>
+          <span class="badge ${r.pass === 'ok' ? 'ok' : 'bad'}">${r.pass === 'ok' ? '배차 가능' : '배차 차단'}</span>
+        </div>
+        <div class="it-meta">상태: ${r.work} · 오늘 완료 ${r.done}건</div>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("btn-add-call").addEventListener("click", () => {
+    const store = (document.getElementById("nc-store").value || "").trim() || "신규 가게";
+    const to = (document.getElementById("nc-to").value || "").trim() || "도착지 미상";
+    const fee = Number(document.getElementById("nc-fee").value) || 4000;
+    calls.unshift({ id: "D-" + Math.floor(210 + Math.random() * 780), store, to, fee, status: "wait", rider: "" });
+    save(); render(); toast(`${store} 신규 콜 접수!`);
+    document.querySelector('.tab-btn[data-tab="board"]').click();
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + btn.dataset.tab));
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

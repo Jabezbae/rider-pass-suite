@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>라이더 패스 · 지회장용 (시·도 지회)</title>
+<style>
+:root {
+  --bg: #F2F5F9; --surface: #FFFFFF; --surface-2: #F8FAFC;
+  --text: #0F172A; --muted: #526071; --border: #E2E8F0;
+  --accent: #0B5FFF; --accent-soft: #E8F0FF;
+  --ok: #059669; --ok-bg: #ECFDF5; --ok-bd: #A7F3D0;
+  --warn: #D97706; --warn-bg: #FFFBEB; --warn-bd: #FDE68A;
+  --bad: #DC2626; --bad-bg: #FEF2F2; --bad-bd: #FECACA;
+  --shadow: 0 8px 24px rgba(15,23,42,0.06);
+  --r: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0A101D; --surface: #121A2B; --surface-2: #182236;
+    --text: #F1F5F9; --muted: #94A3B8; --border: #243047;
+    --accent: #4C8BFF; --accent-soft: rgba(76,139,255,0.16);
+    --ok: #34D399; --ok-bg: rgba(16,185,129,0.14); --ok-bd: rgba(52,211,153,0.35);
+    --warn: #FBBF24; --warn-bg: rgba(245,158,11,0.14); --warn-bd: rgba(251,191,36,0.35);
+    --bad: #F87171; --bad-bg: rgba(239,68,68,0.14); --bad-bd: rgba(248,113,113,0.35);
+    --shadow: 0 10px 26px rgba(0,0,0,0.35);
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--text);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5; overflow-x: hidden;
+}
+.mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+.app { max-width: 960px; margin: 0 auto; padding: 16px 16px calc(92px + env(safe-area-inset-bottom)); }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.topbar h1 { margin: 0; font-size: 19px; font-weight: 800; }
+.topbar p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+.pill {
+  flex-shrink: 0; padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+  background: #0F172A; color: #FFFFFF;
+}
+
+.scope-bar {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 9px 12px;
+  box-shadow: var(--shadow);
+}
+.scope-bar label { font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.scope-bar select {
+  flex: 1; min-height: 40px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 0 10px;
+}
+
+.scope-note {
+  padding: 9px 12px; border-radius: 11px; margin-bottom: 13px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 12px; font-weight: 700;
+  border: 1px solid rgba(11,95,255,0.2);
+}
+
+.tabbar {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 5px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+.tab-btn {
+  appearance: none; border: none; background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 13px; font-weight: 700; min-height: 44px;
+  border-radius: 10px; cursor: pointer;
+}
+.tab-btn.active { background: var(--text); color: var(--surface); }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+@media (min-width: 720px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; box-shadow: var(--shadow); }
+.kpi .kl { font-size: 12px; color: var(--muted); font-weight: 600; }
+.kpi .kv { font-size: 24px; font-weight: 800; margin-top: 3px; }
+.kpi .kv.ok { color: var(--ok); }
+.kpi .kv.warn { color: var(--warn); }
+.kpi .kv.bad { color: var(--bad); }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
+}
+.card h3 { margin: 0 0 3px; font-size: 15.5px; font-weight: 800; }
+.card .sub { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+
+.branch-row {
+  border: 1px solid var(--border); border-radius: 13px; padding: 12px;
+  background: var(--surface-2); margin-bottom: 9px;
+}
+.br-head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 800; margin-bottom: 5px; }
+.br-stats { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted); margin-bottom: 7px; }
+.bar-track { height: 9px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0B5FFF, #10B981); }
+
+.log-item {
+  border-left: 3px solid var(--accent); padding: 9px 11px;
+  background: var(--surface-2); border-radius: 0 10px 10px 0; margin-bottom: 8px;
+  font-size: 12.5px;
+}
+.log-item.warn { border-left-color: var(--warn); }
+.log-item.bad { border-left-color: var(--bad); }
+.log-item .lt { font-size: 11px; color: var(--muted); }
+
+.report-box {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px; font-size: 12px; white-space: pre-wrap; max-height: 240px; overflow-y: auto;
+}
+.btn {
+  appearance: none; border: none; background: var(--accent); color: #fff;
+  font-family: inherit; font-size: 13.5px; font-weight: 700; min-height: 44px;
+  padding: 10px 16px; border-radius: 11px; cursor: pointer; margin-top: 10px;
+}
+.toast {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(20px);
+  background: #0F172A; color: #fff; padding: 10px 16px; border-radius: 12px;
+  font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s ease; z-index: 99;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.footer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 14px; }
+
+/* ── 5종 시연 세트 공통: 목차 복귀 바 (배포용 추가) ── */
+.suite-nav{position:sticky;top:0;z-index:90;display:flex;align-items:center;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--border);}
+.suite-nav a{display:inline-flex;align-items:center;gap:4px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:800;line-height:1.2;letter-spacing:-0.01em;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);}
+.suite-nav a:hover{border-color:var(--accent);color:var(--accent);}
+</style>
+</head>
+<body>
+<nav class="suite-nav" aria-label="5종 시연 세트 목차"><a href="../">← 5종 목차</a></nav>
+<div class="app">
+  <header class="topbar">
+    <div>
+      <h1>라이더 패스 · 지회장용</h1>
+      <p id="sub-title">소속 지회 산하 시·군 지사(관리자) 전용 현황</p>
+    </div>
+    <span class="pill">지회 전용</span>
+  </header>
+
+  <div class="scope-bar">
+    <label for="sel-hq">시연 지회</label>
+    <select id="sel-hq">
+      <option value="충남지회" selected>충남지회 (산하 시·군 지사)</option>
+      <option value="대전지회">대전지회 (산하 구 지사)</option>
+      <option value="세종지회">세종지회 (산하 권역 지사)</option>
+    </select>
+  </div>
+
+  <div id="scope-note" class="scope-note">
+    🔒 권한 분리: 현재 로그인한 지회 산하 지사 데이터만 조회됩니다. (타 시·도 지회 데이터 비공개 · 전국 합산은 중앙회 전용)
+  </div>
+
+  <nav class="tabbar" aria-label="지회장 메뉴">
+    <button class="tab-btn active" data-tab="overview">산하 지사 현황</button>
+    <button class="tab-btn" data-tab="logs">지사장 처리 로그</button>
+    <button class="tab-btn" data-tab="report">중앙회 보고</button>
+  </nav>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kl">산하 총 라이더</div><div id="k-total" class="kv mono">0명</div></div>
+    <div class="kpi"><div class="kl">지회 평균 적격률</div><div id="k-rate" class="kv ok mono">0%</div></div>
+    <div class="kpi"><div class="kl">보험 만기 임박</div><div id="k-warn" class="kv warn mono">0명</div></div>
+    <div class="kpi"><div class="kl">정지·사고 미결</div><div id="k-bad" class="kv bad mono">0건</div></div>
+  </div>
+
+  <!-- TAB 1: SUB-BRANCHES ONLY -->
+  <section id="tab-overview" class="panel active">
+    <div class="card">
+      <h3 id="list-title">충남지회 산하 시·군 지사 집계</h3>
+      <p class="sub">각 지사장(관리자용 앱)이 처리한 라이더 승인·만기·정지·사고 기록이 자동 집계됩니다.</p>
+      <div id="branch-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: BRANCH MANAGER LOGS -->
+  <section id="tab-logs" class="panel">
+    <div class="card">
+      <h3 id="log-title">충남지회 지사장 처리 이력</h3>
+      <p class="sub">우리 지회 소속 지사장들이 처리한 기록만 시간순으로 표시됩니다.</p>
+      <div id="hq-logs"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: REPORT TO HQ -->
+  <section id="tab-report" class="panel">
+    <div class="card">
+      <h3 id="rep-title">중앙회 제출용 월간 지회 실적</h3>
+      <p class="sub">우리 지회 산하 시·군 지사 실적만 묶어 중앙회로 보고하는 CSV입니다.</p>
+      <div id="report-box" class="report-box mono"></div>
+      <button id="btn-csv" class="btn" type="button">우리 지회 실적 CSV 내려받기</button>
+    </div>
+  </section>
+
+  <div class="footer">
+    시연용 지회장 전용 화면 · 타 지회 데이터 차단 원칙 적용 (실제 운영 시 로그인 계정 권한으로 고정)
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+(function () {
+  const DATA = {
+    "충남지회": {
+      subLabel: "충남지회 산하 시·군 지사(관리자) 전용 현황",
+      branches: [
+        { name: "천안지사", mgr: "지사장 김도현", total: 62, ok: 56, warn: 4, bad: 2, inc: 1 },
+        { name: "아산지사", mgr: "지사장 이서준", total: 48, ok: 44, warn: 3, bad: 1, inc: 0 },
+        { name: "서산지사", mgr: "지사장 박민재", total: 29, ok: 26, warn: 2, bad: 1, inc: 0 },
+        { name: "당진지사", mgr: "지사장 최지우", total: 31, ok: 29, warn: 1, bad: 1, inc: 0 },
+        { name: "공주지사", mgr: "지사장 정하은", total: 19, ok: 17, warn: 2, bad: 0, inc: 0 },
+        { name: "논산지사", mgr: "지사장 윤승호", total: 24, ok: 21, warn: 2, bad: 1, inc: 0 },
+        { name: "보령지사", mgr: "지사장 강예진", total: 18, ok: 17, warn: 1, bad: 0, inc: 0 }
+      ],
+      logs: [
+        { time: "2026-12-24 18:22", kind: "bad", text: "[천안지사] 교통사고 초동 기록 접수 (인명피해 없음 · 보험사 접수 완료)" },
+        { time: "2026-12-24 16:05", kind: "warn", text: "[아산지사] 유상운송보험 D-14 임박 라이더 3명 갱신 문자 발송" },
+        { time: "2026-12-24 14:12", kind: "ok", text: "[당진지사] 신규 라이더 2명 5중 자격 심사 완료 및 QR 패스 발급" },
+        { time: "2026-12-23 19:10", kind: "bad", text: "[논산지사] 보수교육 미이수 라이더 1명 운행 보류 처리" }
+      ]
+    },
+    "대전지회": {
+      subLabel: "대전지회 산하 구 지사(관리자) 전용 현황",
+      branches: [
+        { name: "서구지사", mgr: "지사장 한민석", total: 45, ok: 41, warn: 3, bad: 1, inc: 1 },
+        { name: "유성구지사", mgr: "지사장 송지민", total: 38, ok: 35, warn: 2, bad: 1, inc: 0 },
+        { name: "동구지사", mgr: "지사장 오현우", total: 26, ok: 23, warn: 2, bad: 1, inc: 0 },
+        { name: "중구지사", mgr: "지사장 임수빈", total: 24, ok: 22, warn: 2, bad: 0, inc: 0 },
+        { name: "대덕구지사", mgr: "지사장 조태양", total: 20, ok: 18, warn: 1, bad: 1, inc: 0 }
+      ],
+      logs: [
+        { time: "2026-12-24 17:45", kind: "bad", text: "[서구지사] 경미한 접촉사고 접수 · 현장 사진 및 보험 접수 완료" },
+        { time: "2026-12-24 15:20", kind: "ok", text: "[유성구지사] 신규 라이더 3명 5중 자격 심사 및 패스 발급 완료" },
+        { time: "2026-12-24 11:30", kind: "warn", text: "[동구지사] 보험 만기 임박 라이더 2명 갱신 안내 발송" }
+      ]
+    },
+    "세종지회": {
+      subLabel: "세종지회 산하 권역 지사(관리자) 전용 현황",
+      branches: [
+        { name: "조치원지사", mgr: "지사장 서민혁", total: 21, ok: 20, warn: 1, bad: 0, inc: 0 },
+        { name: "새롬·나성지사", mgr: "지사장 백승현(예시)", total: 28, ok: 26, warn: 1, bad: 1, inc: 0 },
+        { name: "보람·소담지사", mgr: "지사장 김채원", total: 19, ok: 18, warn: 1, bad: 0, inc: 0 }
+      ],
+      logs: [
+        { time: "2026-12-24 15:10", kind: "ok", text: "[새롬·나성지사] 신규 라이더 2명 자격 확인 및 QR 패스 발급 완료" },
+        { time: "2026-12-24 10:15", kind: "warn", text: "[조치원지사] 보험 만기 D-20 임박 라이더 1명 안내 완료" }
+      ]
+    }
+  };
+
+  let curHq = "충남지회";
+  let lastCsv = "";
+
+  function render() {
+    const info = DATA[curHq];
+    document.getElementById("sub-title").textContent = info.subLabel;
+    document.getElementById("list-title").textContent = `${curHq} 산하 지사 집계`;
+    document.getElementById("log-title").textContent = `${curHq} 지사장 처리 이력`;
+    document.getElementById("rep-title").textContent = `중앙회 제출용 · ${curHq} 월간 실적`;
+    document.getElementById("scope-note").textContent = `🔒 권한 분리: 현재 [${curHq}] 산하 ${info.branches.length}개 지사 데이터만 표시됩니다. (타 시·도 지회 비공개 · 전국 합산은 중앙회 전용)`;
+
+    let tot = 0, ok = 0, warn = 0, bad = 0;
+    info.branches.forEach(b => { tot += b.total; ok += b.ok; warn += b.warn; bad += b.bad + b.inc; });
+    document.getElementById("k-total").textContent = `${tot}명`;
+    document.getElementById("k-rate").textContent = `${Math.round((ok / tot) * 100)}%`;
+    document.getElementById("k-warn").textContent = `${warn}명`;
+    document.getElementById("k-bad").textContent = `${bad}건`;
+
+    document.getElementById("branch-list").innerHTML = info.branches.map(b => {
+      const rate = Math.round((b.ok / b.total) * 100);
+      return `
+        <div class="branch-row">
+          <div class="br-head"><span>${b.name} <span style="font-size:12px;font-weight:600;color:var(--muted);">· ${b.mgr}</span></span><span class="mono">${rate}% 적격</span></div>
+          <div class="br-stats mono">
+            <span>전체 ${b.total}명</span><span>적격 ${b.ok}</span><span>임박 ${b.warn}</span><span>정지 ${b.bad}</span><span>사고 ${b.inc}</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${rate}%"></div></div>
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("hq-logs").innerHTML = info.logs.map(l => `
+      <div class="log-item ${l.kind}"><div class="lt mono">${l.time}</div><div>${l.text}</div></div>
+    `).join("");
+
+    const lines = [
+      "지회명,지사명,담당자,전체라이더,적격,임박,정지,사고접수,적격률",
+      ...info.branches.map(b => `${curHq},${b.name},${b.mgr},${b.total},${b.ok},${b.warn},${b.bad},${b.inc},${Math.round((b.ok/b.total)*100)}%`)
+    ];
+    lastCsv = lines.join("\n");
+    document.getElementById("report-box").textContent = lastCsv;
+  }
+
+  document.getElementById("sel-hq").addEventListener("change", (e) => {
+    curHq = e.target.value;
+    render();
+  });
+
+  document.getElementById("btn-csv").addEventListener("click", () => {
+    const blob = new Blob(["\uFEFF" + lastCsv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `${curHq}_산하지사실적_2026-12.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const t = document.getElementById("toast");
+    t.textContent = `${curHq} 실적 CSV가 준비됐어요`; t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2200);
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + btn.dataset.tab));
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

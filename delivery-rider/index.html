@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>배달용 · 라이더 앱</title>
+<style>
+:root {
+  --bg: #F2F5F9; --surface: #FFFFFF; --surface-2: #F8FAFC;
+  --text: #0F172A; --muted: #526071; --border: #E2E8F0;
+  --accent: #0B5FFF; --accent-soft: #E8F0FF;
+  --ok: #059669; --ok-bg: #ECFDF5; --ok-bd: #A7F3D0;
+  --warn: #D97706; --warn-bg: #FFFBEB; --warn-bd: #FDE68A;
+  --bad: #DC2626; --bad-bg: #FEF2F2; --bad-bd: #FECACA;
+  --shadow: 0 8px 24px rgba(15,23,42,0.06); --r: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0A101D; --surface: #121A2B; --surface-2: #182236;
+    --text: #F1F5F9; --muted: #94A3B8; --border: #243047;
+    --accent: #4C8BFF; --accent-soft: rgba(76,139,255,0.16);
+    --ok: #34D399; --ok-bg: rgba(16,185,129,0.14); --ok-bd: rgba(52,211,153,0.35);
+    --warn: #FBBF24; --warn-bg: rgba(245,158,11,0.14); --warn-bd: rgba(251,191,36,0.35);
+    --bad: #F87171; --bad-bg: rgba(239,68,68,0.14); --bad-bd: rgba(248,113,113,0.35);
+    --shadow: 0 10px 26px rgba(0,0,0,0.35);
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--text);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5; overflow-x: hidden;
+}
+.mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+.app { max-width: 760px; margin: 0 auto; padding: 16px 16px calc(92px + env(safe-area-inset-bottom)); }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.topbar h1 { margin: 0; font-size: 20px; font-weight: 800; }
+.topbar p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+
+.work-switch {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 13px 14px; border-radius: 15px; margin-bottom: 11px;
+  background: #0F172A; color: #FFFFFF; box-shadow: var(--shadow);
+}
+.work-switch.off { background: #334155; }
+.ws-title { font-size: 14.5px; font-weight: 800; }
+.ws-sub { font-size: 12px; color: #CBD5E1; margin-top: 2px; }
+.btn-toggle {
+  appearance: none; border: none; border-radius: 11px; min-height: 42px; padding: 8px 14px;
+  font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+}
+.btn-toggle.on { background: #10B981; color: #052E16; }
+.btn-toggle.off { background: #E2E8F0; color: #0F172A; }
+
+.pass-link {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 10px 12px; border-radius: 12px; margin-bottom: 13px;
+  font-size: 12.5px; font-weight: 700;
+}
+.pass-link.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-bd); }
+.pass-link.bad { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-bd); }
+.pass-link button {
+  appearance: none; border: 1px solid currentColor; background: transparent; color: inherit;
+  border-radius: 8px; padding: 5px 9px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+}
+
+.tabbar {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 5px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+.tab-btn {
+  appearance: none; border: none; background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 13px; font-weight: 700; min-height: 44px;
+  border-radius: 10px; cursor: pointer;
+}
+.tab-btn.active { background: var(--text); color: var(--surface); }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 15px; box-shadow: var(--shadow); margin-bottom: 12px;
+}
+.card h3 { margin: 0 0 3px; font-size: 15.5px; font-weight: 800; }
+.card .sub { margin: 0 0 11px; font-size: 12.5px; color: var(--muted); }
+
+.call-card {
+  border: 1px solid var(--border); border-radius: 14px; padding: 13px;
+  background: var(--surface-2); margin-bottom: 10px;
+}
+.cc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.cc-store { font-size: 15px; font-weight: 800; }
+.cc-fee { font-size: 16px; font-weight: 800; color: var(--accent); }
+.cc-route { font-size: 13px; color: var(--text); margin-bottom: 5px; }
+.cc-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+
+.btn {
+  appearance: none; border: none; border-radius: 11px; min-height: 44px; width: 100%;
+  font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+}
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.ok { background: var(--ok); color: #fff; }
+.btn.warn { background: var(--warn); color: #fff; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.sum-box {
+  border-radius: 16px; padding: 16px; margin-bottom: 12px;
+  background: linear-gradient(135deg, #0F172A, #1E3A8A); color: #fff;
+}
+.sum-box .sl { font-size: 12.5px; color: #CBD5E1; }
+.sum-box .sv { font-size: 28px; font-weight: 800; margin: 4px 0; }
+.sum-box .sm { font-size: 12px; color: #E2E8F0; }
+
+.hist-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13.5px;
+}
+.hist-row:last-child { border-bottom: none; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(20px);
+  background: #0F172A; color: #fff; padding: 10px 16px; border-radius: 12px;
+  font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s ease; z-index: 99;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.footer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 12px; }
+
+/* ── 5종 시연 세트 공통: 목차 복귀 바 (배포용 추가) ── */
+.suite-nav{position:sticky;top:0;z-index:90;display:flex;align-items:center;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--border);}
+.suite-nav a{display:inline-flex;align-items:center;gap:4px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:800;line-height:1.2;letter-spacing:-0.01em;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);}
+.suite-nav a:hover{border-color:var(--accent);color:var(--accent);}
+</style>
+</head>
+<body>
+<nav class="suite-nav" aria-label="5종 시연 세트 목차"><a href="../">← 5종 목차</a></nav>
+<div class="app">
+  <header class="topbar">
+    <div>
+      <h1>배달용 · 라이더 앱</h1>
+      <p>콜 수신 · 픽업 · 완료 · 실시간 정산 (시연판)</p>
+    </div>
+  </header>
+
+  <div id="work-switch" class="work-switch">
+    <div>
+      <div id="ws-title" class="ws-title">출근 중 · 콜 수신 켜짐</div>
+      <div id="ws-sub" class="ws-sub">배정 대기 중인 주변 콜이 표시됩니다.</div>
+    </div>
+    <button id="btn-work" class="btn-toggle on" type="button">운행 종료</button>
+  </div>
+
+  <div id="pass-link" class="pass-link ok">
+    <span id="pass-link-txt">🪪 라이더 패스 연동: 5중 자격 적격 (콜 수신 허용)</span>
+    <button id="btn-sim-pass" type="button">정지 시연</button>
+  </div>
+
+  <nav class="tabbar" aria-label="배달 라이더 메뉴">
+    <button class="tab-btn active" data-tab="calls">대기 콜</button>
+    <button class="tab-btn" data-tab="active">진행 중</button>
+    <button class="tab-btn" data-tab="pay">오늘 정산</button>
+  </nav>
+
+  <section id="tab-calls" class="panel active">
+    <div class="card">
+      <h3>수신 대기 콜</h3>
+      <p class="sub">라이더 패스가 ‘운행 적격’이고 출근 중일 때만 수락할 수 있어요.</p>
+      <div id="calls-list"></div>
+    </div>
+  </section>
+
+  <section id="tab-active" class="panel">
+    <div class="card">
+      <h3>내 진행 중 배달</h3>
+      <p class="sub">픽업 완료 → 전달 완료 순서로 눌러 주세요.</p>
+      <div id="active-list"></div>
+    </div>
+  </section>
+
+  <section id="tab-pay" class="panel">
+    <div class="sum-box">
+      <div class="sl">오늘 예상 정산 합계 (시연)</div>
+      <div id="pay-total" class="sv mono">0원</div>
+      <div id="pay-count" class="sm">완료 0건</div>
+    </div>
+    <div class="card">
+      <h3>완료 내역</h3>
+      <div id="done-list"></div>
+    </div>
+  </section>
+
+  <div class="footer">
+    시연용 배달 라이더 앱 · 실제 운영 시 정부/관제 서버와 실시간 연동됩니다.
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+(function () {
+  const DEFAULT_CALLS = [
+    { id: "C-101", store: "월평 한우국밥", to: "서구 월평동 월평타운 104동", dist: "1.4km", fee: 4500, state: "wait", time: "12:18" },
+    { id: "C-102", store: "탄방 로스터리 카페", to: "서구 탄방동 오피스텔 3층", dist: "0.9km", fee: 3800, state: "wait", time: "12:21" },
+    { id: "C-103", store: "봉명 화덕피자", to: "유성구 봉명동 상가 2층", dist: "2.3km", fee: 5400, state: "wait", time: "12:24" }
+  ];
+
+  let passOk = localStorage.getItem("dr_pass_ok") !== "0";
+  let working = localStorage.getItem("dr_working") !== "0";
+  let calls = (function () {
+    try { const r = localStorage.getItem("dr_calls"); if (r) return JSON.parse(r); } catch (e) {}
+    return DEFAULT_CALLS;
+  })();
+
+  function save() { localStorage.setItem("dr_calls", JSON.stringify(calls)); }
+  function toast(m) {
+    const t = document.getElementById("toast");
+    t.textContent = m; t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function render() {
+    const ws = document.getElementById("work-switch");
+    const bw = document.getElementById("btn-work");
+    const pl = document.getElementById("pass-link");
+    const bsp = document.getElementById("btn-sim-pass");
+
+    if (!passOk) working = false;
+
+    pl.className = "pass-link " + (passOk ? "ok" : "bad");
+    document.getElementById("pass-link-txt").textContent = passOk
+      ? "🪪 라이더 패스 연동: 5중 자격 적격 (콜 수신 허용)"
+      : "🚫 라이더 패스 연동: 자격 정지/보험 만료 (콜 수신 차단)";
+    bsp.textContent = passOk ? "정지 시연" : "적격 복구";
+
+    ws.className = "work-switch" + (working ? "" : " off");
+    document.getElementById("ws-title").textContent = working ? "출근 중 · 콜 수신 켜짐" : (passOk ? "퇴근/휴식 중 · 콜 대기 정지" : "출근 잠금 · 자격 보완 필요");
+    document.getElementById("ws-sub").textContent = working ? "주변 콜을 바로 수락할 수 있어요." : (passOk ? "오른쪽 버튼으로 출근을 켜 주세요." : "라이더 패스 갱신 전까지 출근 불가");
+    bw.className = "btn-toggle " + (working ? "on" : "off");
+    bw.textContent = working ? "운행 종료" : "출근하기";
+    bw.disabled = !passOk;
+
+    const waits = calls.filter(c => c.state === "wait");
+    const actives = calls.filter(c => c.state === "accepted" || c.state === "picked");
+    const dones = calls.filter(c => c.state === "done");
+
+    document.getElementById("calls-list").innerHTML = waits.length ? waits.map(c => `
+      <div class="call-card">
+        <div class="cc-head"><span class="cc-store">${c.store}</span><span class="cc-fee mono">${c.fee.toLocaleString("ko-KR")}원</span></div>
+        <div class="cc-route">→ ${c.to}</div>
+        <div class="cc-meta mono">${c.id} · ${c.dist} · 접수 ${c.time}</div>
+        <button class="btn primary" data-act="accept" data-id="${c.id}" ${working && passOk ? "" : "disabled"}>
+          ${working && passOk ? "콜 수락하기" : (passOk ? "출근 켜고 수락" : "자격 정지로 차단")}
+        </button>
+      </div>
+    `).join("") : `<div class="cc-meta">현재 대기 중인 콜이 없습니다.</div>`;
+
+    document.getElementById("active-list").innerHTML = actives.length ? actives.map(c => `
+      <div class="call-card">
+        <div class="cc-head"><span class="cc-store">${c.store}</span><span class="cc-fee mono">${c.fee.toLocaleString("ko-KR")}원</span></div>
+        <div class="cc-route">→ ${c.to}</div>
+        <div class="cc-meta mono">${c.id} · 상태: ${c.state === "accepted" ? "픽업 이동 중" : "전달 이동 중"}</div>
+        <button class="btn ${c.state === 'accepted' ? 'warn' : 'ok'}" data-act="${c.state === 'accepted' ? 'pickup' : 'done'}" data-id="${c.id}">
+          ${c.state === "accepted" ? "픽업 완료" : "배달 완료 처리"}
+        </button>
+      </div>
+    `).join("") : `<div class="cc-meta">진행 중인 배달이 없습니다.</div>`;
+
+    const total = dones.reduce((s, c) => s + c.fee, 0);
+    document.getElementById("pay-total").textContent = total.toLocaleString("ko-KR") + "원";
+    document.getElementById("pay-count").textContent = `완료 ${dones.length}건`;
+    document.getElementById("done-list").innerHTML = dones.length ? dones.map(c => `
+      <div class="hist-row"><span><b>${c.store}</b> <span class="mono" style="font-size:11.5px;color:var(--muted);">(${c.id})</span></span><b class="mono">${c.fee.toLocaleString("ko-KR")}원</b></div>
+    `).join("") : `<div class="cc-meta">아직 완료된 배달이 없습니다.</div>`;
+
+    document.querySelectorAll("button[data-act]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const c = calls.find(x => x.id === btn.dataset.id);
+        if (!c) return;
+        if (btn.dataset.act === "accept") { c.state = "accepted"; toast(`${c.store} 콜 수락!`); document.querySelector('.tab-btn[data-tab="active"]').click(); }
+        if (btn.dataset.act === "pickup") { c.state = "picked"; toast("픽업 완료! 전달지로 이동하세요."); }
+        if (btn.dataset.act === "done") { c.state = "done"; toast(`${c.fee.toLocaleString("ko-KR")}원 정산 반영!`); document.querySelector('.tab-btn[data-tab="pay"]').click(); }
+        save(); render();
+      });
+    });
+  }
+
+  document.getElementById("btn-work").addEventListener("click", () => {
+    if (!passOk) return;
+    working = !working; localStorage.setItem("dr_working", working ? "1" : "0");
+    toast(working ? "출근 완료 · 콜 수신 시작" : "운행 종료 · 휴식 전환");
+    render();
+  });
+
+  document.getElementById("btn-sim-pass").addEventListener("click", () => {
+    passOk = !passOk; localStorage.setItem("dr_pass_ok", passOk ? "1" : "0");
+    toast(passOk ? "라이더 패스 적격 복구!" : "자격 정지 시연: 출근·콜 차단됨");
+    render();
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + btn.dataset.tab));
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
