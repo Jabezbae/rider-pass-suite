@@ -11,6 +11,7 @@
 </style>
 </head>
 <body>
+<button id="mousepad" type="button" aria-label="mousepad" style="position:absolute;left:0;top:0;width:400px;height:900px;border:0;background:transparent;cursor:default;"></button>
 <div id="wrap"><iframe id="frame" title="app preview"></iframe></div>
 <script>
 (function(){
@@ -18,6 +19,17 @@
   var app = q.get('app') || 'rider-pass-rider';
   var f = document.getElementById('frame');
   var wrap = document.getElementById('wrap');
+  f.addEventListener('load', function(){
+    try {
+      var d = f.contentDocument;
+      if (!d.getElementById('cap-no-scrollbar')) {
+        var st = d.createElement('style');
+        st.id = 'cap-no-scrollbar';
+        st.textContent = 'html{scrollbar-width:none!important;-ms-overflow-style:none!important;} ::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;} html,body{overflow-y:auto!important;}';
+        (d.head || d.documentElement).appendChild(st);
+      }
+    } catch(e) {}
+  });
   f.src = app + '/index.html';
   function fit(){
     var vw = window.innerWidth, vh = window.innerHeight;
